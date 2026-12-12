@@ -1,0 +1,114 @@
+/* MiniNotes: foaie cu pătrățele, contur negru, stickere */
+:root {
+  --coral: #e16668;
+  --violet: #4b1ff2;
+  --pink: #f2bbd5;
+  --ink: #141414;
+  --paper: #fff;
+  --line: #d4d4d4;
+}
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: clamp(8px, 2vw, 22px);
+  background: var(--coral);
+  color: var(--ink);
+  font: 16px/1.5 "DM Sans", system-ui, sans-serif;
+}
+
+/* „foaia” pe care stă conținutul */
+.sheet {
+  min-height: calc(100vh - 2 * clamp(8px, 2vw, 22px));
+  padding: clamp(16px, 4vw, 40px);
+  border: 2px solid var(--ink);
+  border-radius: 24px;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+
+h1, h2, h3 {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  line-height: 1.1;
+  margin: 0 0 0.5em;
+}
+h1 { font-size: clamp(2.4rem, 7vw, 4.5rem); }
+
+/* titlul mare, ca un autocolant */
+.sticker {
+  display: inline-block;
+  padding: 0.1em 0.5em;
+  background: var(--coral);
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  transform: rotate(-2deg);
+}
+
+.card {
+  width: min(440px, 100%);
+  margin: 24px auto;
+  padding: 24px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  box-shadow: 8px 8px 0 var(--violet);
+}
+
+label { display: block; margin-bottom: 4px; font-weight: 700; }
+
+input:not([type="checkbox"]):not([type="hidden"]),
+textarea {
+  width: 100%;
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  font: inherit;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: var(--paper);
+}
+textarea { min-height: 110px; resize: vertical; }
+input[type="checkbox"] { accent-color: var(--violet); }
+
+.btn {
+  display: inline-block;
+  padding: 10px 24px;
+  font: 700 1rem "DM Sans", system-ui, sans-serif;
+  color: #fff;
+  background: var(--violet);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 var(--ink);
+  cursor: pointer;
+}
+.btn:active { transform: translate(3px, 3px); box-shadow: none; }
+.btn-light { color: var(--ink); background: var(--paper); }
+
+:focus-visible { outline: 3px solid var(--violet); outline-offset: 2px; }
+a { color: var(--violet); font-weight: 700; }
+
+.msg { padding: 8px 14px; border: 2px solid var(--ink); border-radius: 12px; }
+.msg-error { background: var(--pink); }
+.msg-ok { background: #cdeeb4; }
+.notes { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px 24px; }
+.note { width: 100%; margin: 12px 0; }
+.note p { overflow-wrap: anywhere; }
+.cursor-tag {
+  position: fixed;
+  top: 0; left: 0;
+  z-index: 1000;
+  padding: 2px 12px;
+  font: 700 0.8rem "DM Sans", system-ui, sans-serif;
+  color: #fff;
+  background: var(--violet);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.counter { display: block; margin: -8px 0 12px; font-size: 0.8rem; text-align: right; }
+.show-pass { display: block; margin: -8px 0 14px; font-weight: 400; font-size: 0.9rem; }
